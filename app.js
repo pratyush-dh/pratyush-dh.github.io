@@ -331,6 +331,14 @@
       source: "https://github.com/pratyush-dh/3d-forest-height-studio",
     },
     {
+      title: "Urban Canopy & Park Access: 3-30-300 Rule",
+      category: "gis",
+      image: "assets/img/portfolio/starkvillecolumbus1.png",
+      summary: "Full-stack comparison of Starkville and Columbus, MS against the 3-30-300 urban forestry rule — Sentinel-2 leaf-on/leaf-off canopy classification, PostGIS spatial analysis (300m park access, priority gap zones), and a synced side-by-side Leaflet map.",
+      tags: ["Sentinel-2", "PostGIS", "Python", "Flask", "Leaflet", "Census TIGER"],
+      details: "starkvilleColumbusDetails.html",
+    },
+    {
       title: "Geo Quiz",
       category: "development",
       image: "assets/img/portfolio/geoquiz1.jpg",

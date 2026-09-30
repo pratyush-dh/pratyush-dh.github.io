@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Urban Tree Canopy &amp; Park Access: Starkville vs. Columbus, MS (3-30-300 Rule)</title>
+  <meta content="A full-stack geospatial case study comparing two Mississippi cities against the 3-30-300 urban forestry rule -- Sentinel-2 leaf-on/leaf-off canopy classification, PostGIS spatial analysis, and a synced Leaflet comparison map." name="description">
+  <meta content="GIS, remote sensing, Sentinel-2, NDVI, PostGIS, urban forestry, 3-30-300 rule, park access, canopy cover, Python, Flask, Leaflet" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    /* Minor additions for this page only -- kept local so the shared
+       stylesheet isn't touched for a one-off layout need. */
+    .portfolio-description h2 { margin-top: 36px; }
+    .portfolio-description h2:first-child { margin-top: 0; }
+    .portfolio-description h3 { font-size: 19px; font-weight: 700; margin: 22px 0 10px; }
+    .portfolio-description table { width: 100%; margin: 14px 0 20px; font-size: 15px; }
+    .portfolio-description table th { background: #f6f9fc; }
+    .portfolio-description .status-good { color: #0ca30c; font-weight: 700; }
+    .portfolio-description .status-warning { color: #a06600; font-weight: 700; }
+    .portfolio-description .status-critical { color: #d03b3b; font-weight: 700; }
+    .portfolio-description .callout {
+      background: #f6f9fc;
+      border-left: 4px solid #0563bb;
+      padding: 14px 18px;
+      margin: 14px 0 20px;
+      font-size: 15px;
+    }
+    .portfolio-description ul, .portfolio-description ol { padding-left: 1.2em; }
+    .portfolio-description li + li { margin-top: 6px; }
+  </style>
+
+  <!-- =======================================================
+  * Template Name: MyResume
+  * Updated: Mar 10 2023 with Bootstrap v5.2.3
+  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body>
+
+  <main id="main">
+
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details">
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper">
+              <div class="swiper-wrapper align-items-center">
+
+                <div class="swiper-slide">
+                  <img src="assets/img/portfolio/starkvillecolumbus1.png" alt="Side-by-side Leaflet comparison map of Starkville and Columbus, MS with canopy hexbins and stat cards">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="assets/img/portfolio/starkvillecolumbus2.png" alt="Layer toggle panel open, showing canopy, parks, 300m buffer, and priority gap zone layers">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="assets/img/portfolio/starkvillecolumbus3.png" alt="Synced zoom feature: both maps panned and zoomed to the same location for direct comparison">
+                </div>
+
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info">
+              <h3>Project information</h3>
+              <ul>
+                <li><strong>Category</strong>: Remote Sensing &amp; GIS</li>
+                <li><strong>Area of interest</strong>: Starkville &amp; Columbus, Mississippi</li>
+                <li><strong>Skills used</strong>: Python (geopandas, rasterio, rioxarray, osmnx), Sentinel-2 / STAC, PostGIS, Flask, SQLAlchemy, Leaflet, JavaScript</li>
+                <li><strong>Data sources</strong>: Sentinel-2 L2A (AWS Earth Search), OpenStreetMap, US Census TIGER/Line &amp; PL 94-171</li>
+                <li><strong>Status</strong>: Complete local prototype (all four phases below); not yet deployed to a public URL</li>
+              </ul>
+            </div>
+            <div class="portfolio-description">
+              <h2>Summary</h2>
+              <p>
+                A full-stack geospatial case study testing the
+                <a href="https://www.3-30-300.eu/" target="_blank" rel="noopener">3-30-300 urban forestry rule</a>
+                (3 visible trees per home, 30% neighborhood canopy cover, within 300m of a park) against two
+                similarly-sized Mississippi cities: Starkville and Columbus. The pipeline runs end to end --
+                Sentinel-2 canopy classification, Census and OpenStreetMap data acquisition, PostGIS-backed
+                spatial analysis, and a synced side-by-side Leaflet comparison map -- and every methodological
+                choice and its limitations are logged as it was made, not cleaned up after the fact.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="portfolio-description">
+
+              <h2>Key findings</h2>
+              <table class="table table-bordered">
+                <thead>
+                  <tr><th>Metric</th><th>Starkville</th><th>Columbus</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Tree canopy (30% target)</td><td class="status-good">73.3%</td><td class="status-good">67.4%</td></tr>
+                  <tr><td>Population within 300m of a park</td><td class="status-warning">51.7%</td><td class="status-critical">23.1%</td></tr>
+                  <tr><td>Census blocks below 3% canopy</td><td>49 / 454 (10.8%)</td><td>95 / 871 (10.9%)</td></tr>
+                  <tr><td>Priority gap blocks (low canopy + no park access)</td><td>10 blocks, 576 people</td><td>15 blocks, 346 people</td></tr>
+                  <tr><td>OSM parks found</td><td>23 (15 named)</td><td>18 (4 named)</td></tr>
+                </tbody>
+              </table>
+
+              <ul>
+                <li><strong>Both cities clear the 30% canopy target comfortably</strong>, consistent with how
+                  forested this part of Mississippi's "Golden Triangle" region is generally. Read this as
+                  "these are heavily wooded small towns," not as proof the canopy rule is trivially satisfied --
+                  see Limitations below on what this percentage can and can't support.</li>
+                <li><strong>Park access is the real, measurable gap, and it is much worse in Columbus</strong>:
+                  less than a quarter of Columbus's population lives within 300m of a mapped park, versus
+                  just over half of Starkville's. That is the headline actionable finding of the comparison.</li>
+                <li><strong>A leaf-on/leaf-off seasonal check found little evidence that the canopy estimate
+                  was inflated by lawns or turf.</strong> The working hypothesis going in was that a single
+                  summer NDVI threshold can't tell a tree crown from a healthy lawn, since both are "green" in
+                  July. A second, winter Sentinel-2 scene was pulled to test that: turf should go dormant and
+                  its NDVI should drop hard, while tree canopy (evergreen or deciduous) should stay moderate to
+                  high. In both cities, the winter NDVI distribution came back as one broad hump with no
+                  separate low cluster for "went brown in winter" -- so the correction moved the citywide
+                  canopy estimate by less than 0.3 percentage points in either city. That is a real result of
+                  the check, not a null result to hide: either these towns are genuinely canopy-dominated, or
+                  the check's resolution (10m Sentinel-2 pixels, larger than a typical yard) isn't fine enough
+                  to isolate turf from neighboring tree shadow. Both readings are in the write-up below.</li>
+                <li><strong>The share of low-canopy census blocks is nearly identical between the two cities</strong>
+                  (~11% either way), despite the 6-point citywide canopy gap. The citywide difference comes from
+                  the <em>degree</em> of canopy in blocks that already have some, not from more bare land in
+                  Columbus.</li>
+                <li><strong>Columbus's park-access number is probably understated</strong>, not just low: OSM
+                  found only 4 of 18 Columbus park features with a name attached, versus 15 of 23 in Starkville
+                  -- a strong signal that OpenStreetMap is simply missing real parks in Columbus, not that
+                  Columbus has fewer of them.</li>
+              </ul>
+
+              <h2>Methodology</h2>
+
+              <h3>1. Data acquisition</h3>
+              <p>Four datasets, one per city, all reprojected to a common analysis CRS (UTM 16N):</p>
+              <ul>
+                <li><strong>City boundaries</strong> -- 2020 Census TIGER/Line Places, filtered to the
+                  incorporated city polygon (not the wider urbanized area).</li>
+                <li><strong>Parks</strong> -- OpenStreetMap via <code>osmnx</code>, querying
+                  <code>leisure</code>/<code>landuse</code> tags for parks, nature reserves, gardens,
+                  playgrounds, and recreation ground.</li>
+                <li><strong>Population</strong> -- 2020 Census block geometry and population (TIGER/Line
+                  <code>tabblock20</code>), cross-checked against the independent PL 94-171 redistricting flat
+                  file to confirm the population totals actually matched before trusting them.</li>
+                <li><strong>Canopy</strong> -- Sentinel-2 L2A surface reflectance, pulled directly from the
+                  public AWS Earth Search STAC catalog (no login or API key required).</li>
+              </ul>
+
+              <h3>2. Canopy classification (leaf-on / leaf-off)</h3>
+              <p>
+                A single-date NDVI threshold (NDVI &ge; 0.5 = "canopy") is the standard quick approach, but it
+                can't separate a tree crown from a well-watered lawn -- both read as dense green vegetation in
+                summer. To test that, two Sentinel-2 scenes were used instead of one:
+              </p>
+              <ul>
+                <li>A <strong>leaf-on</strong> scene (October, 0% cloud cover) to find everything green enough
+                  to be either canopy or turf.</li>
+                <li>A <strong>leaf-off</strong> scene (February, 0.2% cloud cover) to test which of those green
+                  pixels stayed green through winter (evergreen canopy), dropped to a moderate level typical of
+                  bare woody structure and shadow (deciduous canopy), or dropped further toward bare-soil levels
+                  typical of dormant warm-season turf (not canopy).</li>
+              </ul>
+              <p>
+                Both bands were read as clipped, windowed reads directly from the STAC item's cloud-optimized
+                GeoTIFFs -- no full-scene download needed. Cloud, cloud-shadow, and water pixels were masked
+                using the Sentinel-2 scene classification (SCL) band before computing NDVI.
+              </p>
+              <div class="callout">
+                Picking the leaf-off scene took three tries, and all three are worth knowing about if you reuse
+                this approach: the first pick (lowest cloud cover) turned out to be a partial satellite swath
+                whose valid-data footprint didn't reach one of the two cities at all; the second (mid-December)
+                was too early in the season for warm-season turf to be fully dormant yet, so the leaf-on/leaf-off
+                check found no separation to work with. The scene actually used is from early February, later in
+                the dormant season and with full coverage of both cities.
+              </div>
+
+              <h3>3. Spatial analysis</h3>
+              <ul>
+                <li><strong>Canopy %</strong> -- computed both citywide (fraction of valid pixels classified as
+                  canopy) and per census block via zonal statistics, to flag blocks below a literal 3% canopy
+                  reading.</li>
+                <li><strong>300m park access</strong> -- every park geometry buffered by 300m and unioned;
+                  a block "has access" if any part of it intersects that buffer. Population-weighted access %
+                  is the population of blocks with access divided by total population.</li>
+                <li><strong>Priority gap zones</strong> -- blocks meeting all three conditions at once: canopy
+                  &lt;3%, population &gt;0, and more than 300m from the nearest park -- ranked by population
+                  density.</li>
+                <li><strong>500m hexbin grid</strong> -- a custom flat-top hexagon tiling (plain
+                  <code>shapely</code> geometry, not H3) sized to match the plan's literal "500m" spacing
+                  requirement rather than snapping to H3's fixed resolution steps. Each hex carries mean canopy
+                  %, park count, and an area-weighted population density apportioned from the census blocks it
+                  overlaps.</li>
+              </ul>
+
+              <h3>4. Backend &amp; frontend</h3>
+              <p>
+                All processed layers are loaded into PostGIS (a dedicated database and application role, not the
+                Postgres superuser) with spatial indices on every geometry column, served through a small Flask
+                API (<code>/api/cities</code>, <code>/api/&lt;city&gt;/{metrics,hexbins,parks,priority_gaps,comparison}</code>),
+                and rendered as two synced Leaflet maps -- a canopy choropleth, park markers, a toggleable 300m
+                access buffer, and priority gap polygons, plus color-coded stat cards for each city against the
+                3-30-300 targets. A "sync zoom" control links both maps' pan/zoom for direct visual comparison,
+                and a "reset view" control returns each map to its own city's extent.
+              </p>
+
+              <h2>Limitations</h2>
+              <ul>
+                <li><strong>Canopy % is a phenology heuristic, not a validated classifier.</strong> The
+                  thresholds that separate evergreen canopy, deciduous canopy, and turf from the leaf-on/leaf-off
+                  NDVI pattern are reasonable guesses from general vegetation phenology, not ground-truthed
+                  against aerial imagery or field points for these two towns specifically.</li>
+                <li><strong>10m Sentinel-2 resolution is coarser than a typical yard.</strong> A residential lawn
+                  is often smaller than one pixel and gets blended with neighboring tree canopy and shadow in a
+                  mixed pixel, which limits how much the leaf-on/leaf-off check can prove about any single
+                  parcel -- it's stronger evidence about a town's overall land-cover character than about a
+                  specific property.</li>
+                <li><strong>The 3% canopy threshold is a scale mismatch by design of the rule, not a data bug.</strong>
+                  3-30-300 defines "3 trees" per property; this analysis tests it against ~450-900m&sup2; census
+                  blocks. A block needs to be almost entirely treeless to fail a 3% bar, so the block-level
+                  "low canopy" count meaningfully undercounts the properties that would fail a literal per-lot
+                  version of the rule.</li>
+                <li><strong>OpenStreetMap under-maps parks, especially in Columbus.</strong> Only 4 of 18
+                  Columbus park features found had a name attached, versus 15 of 23 in Starkville -- Columbus's
+                  23.1% park-access figure should be treated as a floor, not a precise estimate, until checked
+                  against the city's own parks-department GIS data.</li>
+                <li><strong>Population-to-hexbin apportionment is area-weighted, not exact.</strong> Each census
+                  block's population is split across the hexbins it overlaps in proportion to overlap area,
+                  which assumes population is spread evenly within a block -- reasonable for a relative density
+                  map, not for an exact headcount.</li>
+                <li><strong>Park access is a hard 300m intersection test</strong>, not a proportional or
+                  area-weighted score -- a block that just barely clips the 300m buffer counts as fully "having
+                  access," even if most of its area and population sit outside it.</li>
+              </ul>
+
+              <h2>Use cases</h2>
+              <ul>
+                <li><strong>Urban forestry &amp; parks-department planning</strong> -- a first-pass, low-cost
+                  screening tool to flag where a city's tree canopy and park coverage likely fall short, before
+                  committing to a full ground survey.</li>
+                <li><strong>Park equity / environmental-justice analysis</strong> -- the priority-gap-zone
+                  output (low canopy + no park access, ranked by population density) is exactly the kind of
+                  layer a planning department or nonprofit would use to prioritize where new green space
+                  investment does the most good per person.</li>
+                <li><strong>Grant &amp; funding applications</strong> -- a reproducible, citable canopy and
+                  park-access baseline for urban forestry or park-development grant proposals, with its
+                  assumptions and confidence limits stated up front rather than buried.</li>
+                <li><strong>A template for any two-city (or many-city) comparison.</strong> Every data source
+                  here is public and free (Sentinel-2, OpenStreetMap, Census TIGER) and the whole pipeline is
+                  scripted end to end, so the same approach drops in for a different pair of towns with no code
+                  changes beyond the city names and county FIPS codes.</li>
+                <li><strong>A worked example of honest remote-sensing methodology</strong> -- for anyone
+                  evaluating this as technical work rather than as a policy finding: it's a compact demonstration
+                  of pulling public satellite/vector/census data, designing and then empirically testing a
+                  classification assumption (the leaf-on/leaf-off check), and reporting a negative/null result
+                  plainly instead of dropping it.</li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Portfolio Details Section -->
+
+  </main><!-- End #main -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.min.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

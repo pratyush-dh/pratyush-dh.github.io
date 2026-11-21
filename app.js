@@ -168,6 +168,15 @@
       source: "https://github.com/pratyush-dh/forestry-maps/tree/main/forest-to-mill",
     },
     {
+      title: "Kathmandu River Odour Exposure Map",
+      category: "gis",
+      image: "assets/img/portfolio/ktm-river-odour.jpg",
+      summary: "An interactive map of who lives near the polluted rivers of the Kathmandu valley. It shows the buildings, roads and people within any distance of a river that the viewer chooses, because no odour distance is measured or assumed: 71,508 OpenStreetMap buildings lie within 250 m of a mapped river. Getis-Ord Gi* finds the hotspots (nine strong areas hold about 37% of those buildings), exposure is broken down river by river, and visitors can search an address or use their location, then report whether they smell the river at home. Those reports feed a calibration step that fits an odour reach from field data. Buildings stand in for households, WorldPop counts look inflated, and a hotspot means many homes near a river, not a worse smell.",
+      tags: ["Web map", "Leaflet", "Hotspot analysis", "Getis-Ord Gi*", "OpenStreetMap", "Python"],
+      live: "https://pratyush-dh.github.io/ktm-river-odour/",
+      source: "https://github.com/pratyush-dh/ktm-river-odour",
+    },
+    {
       title: "Sight: Giants in View from Pokhara's Viewpoints",
       category: "gis",
       image: "assets/img/portfolio/pokhara-sight.jpg",

@@ -186,6 +186,16 @@
       source: "https://github.com/pratyush-dh/projects/tree/main/pokhara-sight",
     },
     {
+      title: "Flights That Barely Cost Clock Time",
+      category: "gis",
+      reel: { cap: "Flights vs. the clock", sub: "Web app · Aviation atlas", img: "assets/img/portfolio/flight-clock.jpg", n: 0 },
+      image: "assets/img/portfolio/flight-clock.jpg",
+      summary: "An editorial aviation atlas of US domestic schedules from BTS data (September 2026): flights that take hours but barely move the clock, or land before they left. Date-aware time zone math from the tz database, real time zone boundaries, paired departure and arrival clocks for any route, and the regular network of any of 367 airports, on laptop or phone.",
+      tags: ["D3.js", "Python", "Time zones", "BTS on-time data", "Cartography"],
+      live: "https://pratyush-dh.github.io/projects/flight-clock/",
+      source: "https://github.com/pratyush-dh/projects/tree/main/flight-clock",
+    },
+    {
       title: "Potato Disease Identification",
       category: "ml",
       image: "assets/img/portfolio/potatodisease2.jpg",

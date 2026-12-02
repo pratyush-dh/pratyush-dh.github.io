@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="resume.css" />
 </head>
 <body>
 
@@ -197,21 +198,37 @@
     <a class="cv-download" href="assets/cv/Pratyush-Dhungana-CV.pdf" download="Pratyush-Dhungana-CV.pdf" target="_blank" rel="noopener">Download full CV (PDF)</a>
   </div>
 
-  <div class="resume-competencies">
-    <p class="toolkit-label">Core competencies</p>
-    <dl class="competency-grid">
-      <div><dt>Forest Biometrics &amp; Inventory Modeling</dt><dd>Forest inventory · Growth &amp; yield · Height&ndash;diameter modeling · Forest mensuration · Small area estimation · Forest management planning · Harvest scheduling · Timber valuation (NPV/LEV) · Vegetation analysis</dd></div>
-      <div><dt>Enterprise &amp; Operational GIS</dt><dd>ArcGIS Pro / Online / Enterprise Portal · Feature &amp; REST services · Geodatabase &amp; schema design · Spatial data management · GIS QA/QC</dd></div>
-      <div><dt>Remote Sensing &amp; LiDAR</dt><dd>Raster &amp; vector analysis · LiDAR · Remote sensing · Image interpretation · Land cover · Change detection · Cartography</dd></div>
-      <div><dt>Geospatial Programming &amp; Automation</dt><dd>Python · ArcPy · R · SQL · GDAL · JavaScript (React, D3) · Automated geoprocessing · GIS workflow automation · Spatial databases</dd></div>
-      <div><dt>Spatial Data Science &amp; Decision Support</dt><dd>Spatial statistics · Machine learning · Suitability analysis · Interactive web mapping · Map production · Data exploration · Technical presentations</dd></div>
-    </dl>
-  </div>
-
   <div class="resume-columns">
     <div class="resume-col">
-      <h3 class="resume-col-title">Professional experience</h3>
+      <h3 class="resume-col-title">Education</h3>
       <ol class="timeline">
+        <li class="timeline-item">
+          <h4>M.S. in Forest Biometrics</h4>
+          <p class="timeline-meta">College of Forest Resources, Mississippi State University · Jan 2024 – Dec 2025 · GPA 4.0</p>
+          <p class="timeline-detail">Thesis: "Small Area Estimation Methods for County-level Forest Biomass Estimation."</p>
+          <ul>
+            <li>Used the Fay-Herriot model to enhance county-level aboveground forest biomass estimates for Mississippi and Minnesota.</li>
+            <li>Designed a geodatabase for Oktibbeha County, Mississippi.</li>
+            <li>Built a tool to select water sources within a given radius of Mississippi State University's center.</li>
+          </ul>
+          <p class="timeline-detail">Coursework: Geodatabase Design, GIS Programming, Statistical Computations in R, Machine Learning in Life Sciences, Advanced Forest Inventory, Forest Biometrics, Forest Resources Management, Forest Stand Dynamics.</p>
+        </li>
+        <li class="timeline-item">
+          <h4>B.S. in Forestry</h4>
+          <p class="timeline-meta">Institute of Forestry, Tribhuvan University, Nepal · 2017 – 2022 · 80.80%</p>
+          <p class="timeline-detail">Thesis: "Night Echoes in Urban Landscape: Activity and Guild of Bats in Different Habitat Types."</p>
+          <ul>
+            <li>Prepared the community forest operation plan for Sundarban Community Forest, Kapilvastu.</li>
+            <li>Performed watershed prioritization of the Kaligandaki watershed.</li>
+            <li>Developed a local volume table for trees at the Institute of Forestry, Pokhara.</li>
+            <li>Prepared a land-cover change detection map for Tandi, Chitwan.</li>
+          </ul>
+          <p class="timeline-detail">Coursework: GIS &amp; Remote Sensing, Forest Statistics, Forest Resources Economics, Forest Hydrology, Experimental Design, Forest Mensuration, REDD Forestry.</p>
+        </li>
+      </ol>
+
+      <h3 class="resume-col-title">Professional experience</h3>
+      <ol class="timeline" data-collapse data-timeline>
         <li class="timeline-item">
           <h4>Associate Geospatial Analyst</h4>
           <p class="timeline-meta">The Spear Group, on behalf of Florida Power &amp; Light · December 2025 – September 2026</p>
@@ -273,38 +290,64 @@
           </ul>
         </li>
       </ol>
-    </div>
 
-    <div class="resume-col">
-      <h3 class="resume-col-title">Education</h3>
-      <ol class="timeline">
+      <h3 class="resume-col-title">Selected projects</h3>
+      <ol class="timeline" data-collapse>
         <li class="timeline-item">
-          <h4>M.S. in Forest Biometrics</h4>
-          <p class="timeline-meta">College of Forest Resources, Mississippi State University · Jan 2024 – Dec 2025 · GPA 4.0</p>
-          <p class="timeline-detail">Thesis: "Small Area Estimation Methods for County-level Forest Biomass Estimation."</p>
+          <h4>Flights That Barely Cost Clock Time</h4>
+          <p class="timeline-meta">Python &middot; pandas &middot; D3 &middot; BTS on-time data &middot; December 2026 &middot; <a href="https://pratyush-dh.github.io/projects/flight-clock/" target="_blank" rel="noopener">Live atlas</a></p>
           <ul>
-            <li>Used the Fay-Herriot model to enhance county-level aboveground forest biomass estimates for Mississippi and Minnesota.</li>
-            <li>Designed a geodatabase for Oktibbeha County, Mississippi.</li>
-            <li>Built a tool to select water sources within a given radius of Mississippi State University's center.</li>
+            <li>Built an interactive aviation atlas of 6,073 one-way US domestic routes that shows how time zones shrink, stretch or reverse a flight on the clock, with paired departure and arrival clocks, real time zone boundaries and a view of any of 367 airports, on laptop and phone.</li>
+            <li>Computed every arrival from the IANA time zone database for its flight date and checked it against the published schedule: 630,142 of 630,177 flights matched, and the 35 self-contradicting source rows were excluded.</li>
           </ul>
-          <p class="timeline-detail">Coursework: Geodatabase Design, GIS Programming, Statistical Computations in R, Machine Learning in Life Sciences, Advanced Forest Inventory, Forest Biometrics, Forest Resources Management, Forest Stand Dynamics.</p>
         </li>
         <li class="timeline-item">
-          <h4>B.S. in Forestry</h4>
-          <p class="timeline-meta">Institute of Forestry, Tribhuvan University, Nepal · 2017 – 2022 · 80.80%</p>
-          <p class="timeline-detail">Thesis: "Night Echoes in Urban Landscape: Activity and Guild of Bats in Different Habitat Types."</p>
+          <h4>Kathmandu River Odour Exposure Map</h4>
+          <p class="timeline-meta">Python &middot; Leaflet &middot; OpenStreetMap &middot; Getis-Ord Gi* &middot; November 2026 &middot; <a href="https://pratyush-dh.github.io/ktm-river-odour/" target="_blank" rel="noopener">Live map</a></p>
           <ul>
-            <li>Prepared the community forest operation plan for Sundarban Community Forest, Kapilvastu.</li>
-            <li>Performed watershed prioritization of the Kaligandaki watershed.</li>
-            <li>Developed a local volume table for trees at the Institute of Forestry, Pokhara.</li>
-            <li>Prepared a land-cover change detection map for Tandi, Chitwan.</li>
+            <li>Built a web map of the buildings, roads and people near Kathmandu&rsquo;s rivers at any viewer-chosen distance, without assuming an odour distance: 71,508 buildings lie within 250 m, with Gi* hotspots and a per-river breakdown.</li>
+            <li>Added address search, location check and smell reports sent to a self-hosted collector with an admin side, plus a calibration step that fits each river&rsquo;s odour reach from the reports.</li>
           </ul>
-          <p class="timeline-detail">Coursework: GIS &amp; Remote Sensing, Forest Statistics, Forest Resources Economics, Forest Hydrology, Experimental Design, Forest Mensuration, REDD Forestry.</p>
+        </li>
+        <li class="timeline-item">
+          <h4>Sight: Giants in View from Pokhara</h4>
+          <p class="timeline-meta">Python · Copernicus GLO-30 · line of sight · November 2026 · <a href="https://pratyush-dh.github.io/projects/pokhara-sight/" target="_blank" rel="noopener">Live page</a></p>
+          <ul>
+            <li>Built a 360&deg; line-of-sight analysis from seven Pokhara viewpoints to nine Himalayan peaks on a 30 m Copernicus surface model, with earth curvature and refraction, and replaced GDAL&rsquo;s viewshed with an explicit terrain-profile test after finding it was not reciprocal for grazing lines.</li>
+            <li>Animated it as a rotating sweep with a live horizon panorama and running counters; checked every summit and viewpoint against its published height and documented the marginal lines of sight.</li>
+          </ul>
+        </li>
+        <li class="timeline-item">
+          <h4>3D Forest Height Studio</h4>
+          <p class="timeline-meta">R · Shiny · three.js · WebGL · terra / sf · ETH Global Canopy Height · October 2026 · <a href="https://github.com/pratyush-dh/3d-forest-height-studio" target="_blank" rel="noopener">github.com/pratyush-dh/3d-forest-height-studio</a></p>
+          <ul>
+            <li>Built an open-source R Shiny app, extending Milos Popovic&rsquo;s 3D forest-height tutorial, that turns ETH Zurich 10 m canopy-height data into interactive 3D forest maps for any country or region, with a guided workflow (region, tile download, layer build, explore) and background tile downloads with progress.</li>
+            <li>Wrote a three.js WebGL viewer with real-time sun, shadows, height exaggeration, user-defined colour classes and legend, plus a lat/long grid, scale bar, CRS box and locator globe for publication-ready maps.</li>
+            <li>Added exports to PNG, a self-contained interactive web page for embedding, GeoTIFF, and a generated standalone R script so others can reproduce and extend each map; checked region selection across ten countries, including island nations and regions crossing the antimeridian. Packaged as an offline Windows installer (bundled R, no setup needed) with automated release builds and a step-by-step tutorial.</li>
+          </ul>
+        </li>
+        <li class="timeline-item">
+          <h4>Rainfall Relief &amp; Pulse</h4>
+          <p class="timeline-meta">three.js · MapLibre GL · Python · rasterio · PRISM · October 2026 · <a href="https://pratyush-dh.github.io/projects/rainfall-relief/pulse.html" target="_blank" rel="noopener">Live map</a></p>
+          <ul>
+            <li>Built an interactive map that draws US annual precipitation as terrain height beside real elevation on one shared colour gradient, with a 30-year animation where wet years swell and droughts sink.</li>
+            <li>Added custom year ranges, upload of your own yearly rasters, and export of per-year maps and an animated GIF.</li>
+            <li>Added a drought dashboard that scores 33 years of PRISM precipitation against the 1991&ndash;2020 normal (SPI with a per-cell gamma fit, percent of normal, z-score, Rainfall Anomaly Index, deciles, dry-year runs) with regional trends and drought-class area shares, and a zoomable equal-area hexagon map that scales down to exactly 1-acre hexagons and zooms to a state on click.</li>
+          </ul>
+        </li>
+        <li class="timeline-item">
+          <h4>Carbon Data Atlas</h4>
+          <p class="timeline-meta">React · Vite · D3 · GitHub Pages · October 2026 · <a href="https://pratyush-dh.github.io/carbon-data-atlas/" target="_blank" rel="noopener">pratyush-dh.github.io/carbon-data-atlas</a></p>
+          <ul>
+            <li>Built and deployed an open web atlas that catalogs 16 satellite, model, inventory, and ground-based CO₂, CH₄, and N₂O datasets (OCO-2/3, GOSAT, TROPOMI, CarbonTracker, CAMS, ODIAC, EDGAR, TCCON, and others), with metadata compiled from provider documentation and every data and documentation link checked against the official source.</li>
+            <li>Designed a guided explorer (gas, data type, area of interest) and a coverage view that overlays dataset footprints on world maps with timelines and latitude-range charts, plus side-by-side comparison and export of metadata, links, and citations.</li>
+            <li>Set up an open feedback loop through pre-filled GitHub issues so researchers and data providers can correct or extend the catalog.</li>
+          </ul>
         </li>
       </ol>
 
       <h3 class="resume-col-title">Research experience</h3>
-      <ol class="timeline">
+      <ol class="timeline" data-collapse>
         <li class="timeline-item">
           <h4>Independent Researcher</h4>
           <p class="timeline-detail">
@@ -364,62 +407,18 @@
         </li>
       </ol>
 
-      <h3 class="resume-col-title">Selected projects</h3>
-      <ol class="timeline">
-        <li class="timeline-item">
-          <h4>Kathmandu River Odour Exposure Map</h4>
-          <p class="timeline-meta">Python &middot; Leaflet &middot; OpenStreetMap &middot; Getis-Ord Gi* &middot; November 2026 &middot; <a href="https://pratyush-dh.github.io/ktm-river-odour/" target="_blank" rel="noopener">Live map</a></p>
-          <ul>
-            <li>Built a web map of the buildings, roads and people near Kathmandu&rsquo;s rivers at any viewer-chosen distance, without assuming an odour distance: 71,508 buildings lie within 250 m, with Gi* hotspots and a per-river breakdown.</li>
-            <li>Added address search, location check and smell reports sent to a self-hosted collector with an admin side, plus a calibration step that fits each river&rsquo;s odour reach from the reports.</li>
-          </ul>
-        </li>
-        <li class="timeline-item">
-          <h4>Sight: Giants in View from Pokhara</h4>
-          <p class="timeline-meta">Python · Copernicus GLO-30 · line of sight · November 2026 · <a href="https://pratyush-dh.github.io/projects/pokhara-sight/" target="_blank" rel="noopener">Live page</a></p>
-          <ul>
-            <li>Built a 360&deg; line-of-sight analysis from seven Pokhara viewpoints to nine Himalayan peaks on a 30 m Copernicus surface model, with earth curvature and refraction, and replaced GDAL&rsquo;s viewshed with an explicit terrain-profile test after finding it was not reciprocal for grazing lines.</li>
-            <li>Animated it as a rotating sweep with a live horizon panorama and running counters; checked every summit and viewpoint against its published height and documented the marginal lines of sight.</li>
-          </ul>
-        </li>
-        <li class="timeline-item">
-          <h4>3D Forest Height Studio</h4>
-          <p class="timeline-meta">R · Shiny · three.js · WebGL · terra / sf · ETH Global Canopy Height · October 2026 · <a href="https://github.com/pratyush-dh/3d-forest-height-studio" target="_blank" rel="noopener">github.com/pratyush-dh/3d-forest-height-studio</a></p>
-          <ul>
-            <li>Built an open-source R Shiny app, extending Milos Popovic&rsquo;s 3D forest-height tutorial, that turns ETH Zurich 10 m canopy-height data into interactive 3D forest maps for any country or region, with a guided workflow (region, tile download, layer build, explore) and background tile downloads with progress.</li>
-            <li>Wrote a three.js WebGL viewer with real-time sun, shadows, height exaggeration, user-defined colour classes and legend, plus a lat/long grid, scale bar, CRS box and locator globe for publication-ready maps.</li>
-            <li>Added exports to PNG, a self-contained interactive web page for embedding, GeoTIFF, and a generated standalone R script so others can reproduce and extend each map; checked region selection across ten countries, including island nations and regions crossing the antimeridian. Packaged as an offline Windows installer (bundled R, no setup needed) with automated release builds and a step-by-step tutorial.</li>
-          </ul>
-        </li>
-        <li class="timeline-item">
-          <h4>Rainfall Relief &amp; Pulse</h4>
-          <p class="timeline-meta">three.js · MapLibre GL · Python · rasterio · PRISM · October 2026 · <a href="https://pratyush-dh.github.io/projects/rainfall-relief/pulse.html" target="_blank" rel="noopener">Live map</a></p>
-          <ul>
-            <li>Built an interactive map that draws US annual precipitation as terrain height beside real elevation on one shared colour gradient, with a 30-year animation where wet years swell and droughts sink.</li>
-            <li>Added custom year ranges, upload of your own yearly rasters, and export of per-year maps and an animated GIF.</li>
-            <li>Added a drought dashboard that scores 33 years of PRISM precipitation against the 1991&ndash;2020 normal (SPI with a per-cell gamma fit, percent of normal, z-score, Rainfall Anomaly Index, deciles, dry-year runs) with regional trends and drought-class area shares, and a zoomable equal-area hexagon map that scales down to exactly 1-acre hexagons and zooms to a state on click.</li>
-          </ul>
-        </li>
-        <li class="timeline-item">
-          <h4>Carbon Data Atlas</h4>
-          <p class="timeline-meta">React · Vite · D3 · GitHub Pages · October 2026 · <a href="https://pratyush-dh.github.io/carbon-data-atlas/" target="_blank" rel="noopener">pratyush-dh.github.io/carbon-data-atlas</a></p>
-          <ul>
-            <li>Built and deployed an open web atlas that catalogs 16 satellite, model, inventory, and ground-based CO₂, CH₄, and N₂O datasets (OCO-2/3, GOSAT, TROPOMI, CarbonTracker, CAMS, ODIAC, EDGAR, TCCON, and others), with metadata compiled from provider documentation and every data and documentation link checked against the official source.</li>
-            <li>Designed a guided explorer (gas, data type, area of interest) and a coverage view that overlays dataset footprints on world maps with timelines and latitude-range charts, plus side-by-side comparison and export of metadata, links, and citations.</li>
-            <li>Set up an open feedback loop through pre-filled GitHub issues so researchers and data providers can correct or extend the catalog.</li>
-          </ul>
-        </li>
-      </ol>
-
       <h3 class="resume-col-title">Training &amp; certification</h3>
-      <ul class="cert-list">
-        <li>Species Distribution Modeling with Remote Sensing — Webinar, NASA ARSET</li>
-        <li>Satellite Observations and Tools for Fire Risk, Detection, and Analysis — Webinar, NASA ARSET</li>
-        <li>Fundamentals of GIS — UC Davis, Coursera</li>
-        <li>Wildlife Research Techniques Training (19 days, 2020) — Friends of Nature (FON), Nepal</li>
-        <li>Python Basics — Michigan State University, Coursera</li>
-        <li>Spatial Data Science: The New Frontier in Analytics — MOOC, Esri</li>
-        <li>Going Places with Spatial Analysis — MOOC, Esri</li>
+      <ul class="cert-list" data-benchmarks>
+        <li data-code="WILD" data-issuer="FON Nepal" data-kind="19-day training" data-date="2020">Wildlife Research Techniques Training (19 days, 2020) — Friends of Nature (FON), Nepal</li>
+        <li data-code="FIRE" data-issuer="NASA ARSET" data-kind="Webinar" data-date="May 11–27, 2021" data-url="https://drive.google.com/file/d/1dDUxGvsEz5YGiLoaZzOlyb2kMpfa4fok/view">Satellite Observations and Tools for Fire Risk, Detection, and Analysis — Webinar, NASA ARSET</li>
+        <li data-code="GIS" data-issuer="UC Davis · Coursera" data-kind="Course" data-date="June 9, 2021" data-url="https://drive.google.com/file/d/187oH5ZRcapMGeETeDrvc_Aalfjd5qEM3/view" data-verify="https://coursera.org/verify/4FQQM5CTUCLB">Fundamentals of GIS — UC Davis, Coursera</li>
+        <li data-code="SDM" data-issuer="NASA ARSET" data-kind="Webinar" data-date="August 12, 17 &amp; 19, 2021" data-url="https://drive.google.com/file/d/1mDWRK88oWzowcMrixZ1F3wL--6sdOUm2/view">Species Distribution Modeling with Remote Sensing — Webinar, NASA ARSET</li>
+        <li data-code="SDS" data-issuer="Esri" data-kind="MOOC" data-date="November 15, 2022" data-url="https://drive.google.com/file/d/1EVfIU9aqDabVGI_8QfUhWg-U1i3gO6ey/view">Spatial Data Science: The New Frontier in Analytics — MOOC, Esri</li>
+        <li data-code="SA" data-issuer="Esri" data-kind="MOOC" data-date="March 15, 2023" data-url="https://drive.google.com/file/d/10PV2ePZ_RY4zQpYxCqVdt6PMOkKTjQp0/view">Going Places with Spatial Analysis — MOOC, Esri</li>
+        <li data-code="PFE" data-issuer="Esri" data-kind="Web course" data-date="April 13, 2023" data-url="https://drive.google.com/file/d/1P6ZPVidkdgV0wVDe1-dT6v0FIzOolbVy/view">Python for Everyone — Web course, Esri</li>
+        <li data-code="PY" data-issuer="U. of Michigan · Coursera" data-kind="Course" data-date="June 19, 2023" data-url="https://drive.google.com/file/d/1bxqBYkxM65YQmPu5HWxinvoUM2sJ3nGG/view" data-verify="https://coursera.org/verify/HATPSSTV4QU7">Python Basics — University of Michigan, Coursera</li>
+        <li data-code="SHED" data-issuer="NASA ARSET" data-kind="Advanced training" data-date="July 6, 11 &amp; 13, 2023" data-url="https://drive.google.com/file/d/1rTfrIENGPDw-31EaR8BEoMNddGv9fLyJ/view">Assessing the Impacts of Fires on Watershed Health — Advanced training, NASA ARSET</li>
+        <li data-code="DATA" data-issuer="Esri" data-kind="Web course" data-date="July 18, 2023" data-url="https://drive.google.com/file/d/1ctKgqYXa6NkKwWhVE_620oGUsLrl-mKs/view">Getting Started with Data Management — Web course, Esri</li>
       </ul>
 
       <h3 class="resume-col-title">Honors</h3>
@@ -486,5 +485,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="resume.js"></script>
 </body>
 </html>

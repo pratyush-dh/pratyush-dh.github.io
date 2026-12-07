@@ -24,31 +24,58 @@
     heroInner.style.transform = `translateY(${-progress * 30}px)`;
   }, { passive: true });
 
-  // capabilities pinned crossfade — the core scroll-driven narrative
-  const capWrap = document.getElementById('capabilities');
-  const capPanels = document.querySelectorAll('.cap-panel');
-  const capDots = document.querySelectorAll('.dot-row');
-  const CAP_PANEL_COUNT = capPanels.length;
-  const isMobileCap = () => window.matchMedia('(max-width: 820px)').matches;
-  let lastIndex = -1;
-
-  function updateCapabilities() {
-    if (isMobileCap()) return; // stacked, non-pinned layout on mobile — no JS toggling needed
-    const rect = capWrap.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = capWrap.offsetHeight - vh;
-    const scrolled = -rect.top;
-    let progress = total > 0 ? scrolled / total : 0;
-    progress = Math.max(0, Math.min(1, progress));
-    let index = Math.min(CAP_PANEL_COUNT - 1, Math.max(0, Math.floor(progress * CAP_PANEL_COUNT)));
-    if (index !== lastIndex) {
-      capPanels.forEach(p => p.classList.toggle('active', +p.dataset.i === index));
-      capDots.forEach(d => d.classList.toggle('active', +d.dataset.i === index));
-      lastIndex = index;
-    }
+  // light / dark theme toggle (system preference first, then saved choice)
+  const themeBtns = document.querySelectorAll('[data-theme-toggle]');
+  function applyTheme(t, save) {
+    document.documentElement.dataset.theme = t;
+    themeBtns.forEach((b) => b.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode'));
+    if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
   }
-  window.addEventListener('scroll', updateCapabilities, { passive: true });
-  updateCapabilities();
+  applyTheme(document.documentElement.dataset.theme || 'dark', false);
+  themeBtns.forEach((b) => b.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true)));
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+  mq.addEventListener && mq.addEventListener('change', (e) => { let saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {} if (!saved) applyTheme(e.matches ? 'light' : 'dark', false); });
+
+  // rotating line in the intro
+  const swapEl = document.getElementById('swap');
+  const swaps = ['ask it better questions.', 'put it on a map.', 'find out how sure we are.', 'turn it into a decision.', 'look for the story.'];
+  if (swapEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let k = 0;
+    setInterval(() => {
+      swapEl.classList.add('out');
+      setTimeout(() => { k = (k + 1) % swaps.length; swapEl.textContent = swaps[k]; swapEl.classList.remove('out'); }, 350);
+    }, 3200);
+  }
+
+  // capabilities: hover/focus to peek, click/tap to open the details
+  const capCards = [...document.querySelectorAll('.cap')];
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  function setCap(i, detail) {
+    capCards.forEach((c, n) => {
+      const on = n === i;
+      c.classList.toggle('active', on);
+      c.classList.toggle('detail', on && detail);
+      c.querySelector('.cap-hit').setAttribute('aria-expanded', on && detail);
+    });
+  }
+  capCards.forEach((card, i) => {
+    const hit = card.querySelector('.cap-hit');
+    if (canHover) {
+      card.addEventListener('mouseenter', () => { if (!card.classList.contains('active')) setCap(i, false); });
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    }
+    hit.addEventListener('focus', () => { if (!card.classList.contains('active')) setCap(i, false); });
+    hit.addEventListener('click', () => {
+      const open = card.classList.contains('active') && card.classList.contains('detail');
+      setCap(i, !open);
+      if (!canHover) setTimeout(() => card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120);
+    });
+  });
+  setCap(canHover ? 0 : -1, false);
 
   // --- Resume / Portfolio expand-on-click overlays ---
   const overlayPanels = document.querySelectorAll('.overlay-panel');
@@ -60,6 +87,7 @@
     document.body.classList.add('overlay-open');
   }
   function closeOverlays() {
+    const pd = document.getElementById('pdrawer'); if (pd) { pd.classList.remove('open'); pd.setAttribute('aria-hidden', 'true'); }
     overlayPanels.forEach(p => p.classList.remove('open'));
     document.body.classList.remove('overlay-open');
   }
@@ -401,8 +429,11 @@
     const tab = document.querySelector("#filter-tabs .filter-tab[data-filter='all']");
     if (tab && !tab.classList.contains("active")) tab.click();   // a filter must not hide the project
     openOverlay("portfolio-panel");
-    const go = () => { card.scrollIntoView({ block: "start" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); };
+    const sb = document.getElementById("wall-search");
+    if (sb && sb.value) { sb.value = ""; sb.dispatchEvent(new Event("input")); }
+    const go = () => { card.scrollIntoView({ block: "center" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); };
     setTimeout(go, 60); setTimeout(go, 450);
+    setTimeout(() => card.querySelector(".tile-hit").click(), 600);
     return true;
   }
   document.addEventListener("click", (e) => {
@@ -413,43 +444,160 @@
   });
   window.addEventListener("load", () => { if (location.hash.startsWith("#project-")) showProject(location.hash.slice(9)); });
 
+  // --- the project wall: tiles, filters, search, surprise, drawer ---
   const grid = document.getElementById("portfolio-grid");
+  const categoryLabel = { gis: "Remote Sensing & GIS", ml: "Machine Learning", development: "Development", biometrics: "Forest Biometrics" };
+  const teaser = (t) => {
+    const first = t.split(/(?<=[.!?])\s/)[0];
+    const base = first.length <= 140 ? first : t.slice(0, 130).replace(/\s+\S*$/, "");
+    return base.replace(/[.\s]+$/, "") + (base === t ? "" : "…");
+  };
   if (grid) {
-    grid.innerHTML = projects
-      .map((p) => {
-        const categoryLabel = { gis: "Remote Sensing & GIS", ml: "Machine Learning", development: "Development", biometrics: "Forest Biometrics" }[p.category];
-        const links = [
-          p.live ? `<a class="primary" href="${p.live}" target="_blank" rel="noopener">Live demo</a>` : "",
-          p.details ? `<a href="${p.details}">Details</a>` : "",
-          p.download ? `<a href="${p.download}" target="_blank" rel="noopener">Download</a>` : "",
-          p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Source</a>` : "",
-        ].join("");
-        return `
-        <article class="portfolio-card" id="project-${slug(p.title)}" data-category="${p.category}">
-          <div class="portfolio-media"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
-          <div class="portfolio-body">
-            <p class="portfolio-category">${categoryLabel}</p>
-            <h3>${p.title}</h3>
-            <p>${p.summary}</p>
-            <ul class="portfolio-tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-            <div class="portfolio-links">${links}</div>
-          </div>
-        </article>`;
-      })
-      .join("");
+    grid.innerHTML = projects.map((p) => `
+      <article class="portfolio-card" id="project-${slug(p.title)}" data-category="${p.category}" data-slug="${slug(p.title)}">
+        <div class="portfolio-media"><img src="${p.image}" alt="" loading="lazy" /></div>
+        <div class="tile-body">
+          <p class="portfolio-category">${categoryLabel[p.category]}</p>
+          <h3>${p.title}</h3>
+          <div class="tile-peek"><div><p>${esc(teaser(p.summary))}</p><span>Open it &rarr;</span></div></div>
+        </div>
+        <button type="button" class="tile-hit" aria-label="Open project: ${esc(p.title)}"></button>
+      </article>`).join("");
+    document.getElementById("project-count").textContent = projects.length;
   }
 
+  // filters (with counts) + search
   const filterTabs = document.getElementById("filter-tabs");
+  const searchEl = document.getElementById("wall-search");
+  const statusEl = document.getElementById("wall-status");
+  const emptyEl = document.getElementById("wall-empty");
+  let activeFilter = "all";
+  const haystack = new Map(projects.map((p) => [slug(p.title), (p.title + " " + p.tags.join(" ") + " " + p.summary).toLowerCase()]));
+  function applyWall() {
+    if (!grid) return;
+    const q = searchEl.value.trim().toLowerCase();
+    const rx = searchEl.dataset.rx ? new RegExp(searchEl.dataset.rx, "i") : null;
+    let n = 0;
+    grid.querySelectorAll(".portfolio-card").forEach((card) => {
+      const hay = haystack.get(card.dataset.slug);
+      const ok = (activeFilter === "all" || card.dataset.category === activeFilter) && (!q || (rx ? rx.test(hay) : hay.includes(q)));
+      card.classList.toggle("hidden", !ok);
+      if (ok) n++;
+    });
+    statusEl.textContent = n === projects.length ? "" : `Showing ${n} of ${projects.length}` + (q ? ` for "${searchEl.value.trim()}"` : "");
+    emptyEl.hidden = n > 0;
+  }
   if (filterTabs && grid) {
+    filterTabs.querySelectorAll(".filter-tab").forEach((t) => {
+      const f = t.dataset.filter;
+      const count = f === "all" ? projects.length : projects.filter((p) => p.category === f).length;
+      t.insertAdjacentHTML("beforeend", `<i>${count}</i>`);
+    });
     filterTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-tab");
       if (!btn) return;
       filterTabs.querySelectorAll(".filter-tab").forEach((t) => t.classList.remove("active"));
       btn.classList.add("active");
-      const filter = btn.dataset.filter;
-      grid.querySelectorAll(".portfolio-card").forEach((card) => {
-        card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
-      });
+      activeFilter = btn.dataset.filter;
+      applyWall();
+    });
+    searchEl.addEventListener("input", () => { delete searchEl.dataset.rx; applyWall(); });
+  }
+
+  // drawer
+  const drawer = document.getElementById("pdrawer");
+  let drawerSlug = null;
+  const visibleCards = () => [...grid.querySelectorAll(".portfolio-card:not(.hidden)")];
+  function fillDrawer(card) {
+    const p = projects.find((x) => slug(x.title) === card.dataset.slug);
+    drawerSlug = card.dataset.slug;
+    document.getElementById("pd-img").src = p.image;
+    document.getElementById("pd-img").alt = p.title;
+    document.getElementById("pd-cat").textContent = categoryLabel[p.category];
+    document.getElementById("pd-title").textContent = p.title;
+    document.getElementById("pd-summary").textContent = p.summary;
+    document.getElementById("pd-tags").innerHTML = p.tags.map((t) => `<li>${esc(t)}</li>`).join("");
+    document.getElementById("pd-links").innerHTML = [
+      p.live ? `<a class="primary" href="${p.live}" target="_blank" rel="noopener">Live demo</a>` : "",
+      p.details ? `<a href="${p.details}">Details</a>` : "",
+      p.download ? `<a href="${p.download}" target="_blank" rel="noopener">Download</a>` : "",
+      p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Source</a>` : "",
+    ].join("");
+    const list = visibleCards();
+    const idx = list.indexOf(card);
+    document.getElementById("pd-count").textContent = idx >= 0 ? `${idx + 1} / ${list.length}` : "";
+    document.getElementById("pd-prev").disabled = list.length < 2;
+    document.getElementById("pd-next").disabled = list.length < 2;
+    drawer.querySelector(".pd-sheet").scrollTop = 0;
+  }
+  function openDrawer(card) {
+    fillDrawer(card);
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    drawer.querySelector(".pd-sheet").focus({ preventScroll: true });
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains("open")) return false;
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    return true;
+  }
+  function stepDrawer(d) {
+    const list = visibleCards();
+    if (!list.length) return;
+    const idx = list.findIndex((c) => c.dataset.slug === drawerSlug);
+    fillDrawer(list[(idx + d + list.length) % list.length]);
+  }
+  if (grid) {
+    grid.addEventListener("click", (e) => {
+      const hit = e.target.closest(".tile-hit");
+      if (hit) openDrawer(hit.closest(".portfolio-card"));
+    });
+    grid.addEventListener("mousemove", (e) => {
+      const card = e.target.closest(".portfolio-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   }
+  drawer.querySelectorAll("[data-pd-close]").forEach((b) => b.addEventListener("click", closeDrawer));
+  document.getElementById("pd-prev").addEventListener("click", () => stepDrawer(-1));
+  document.getElementById("pd-next").addEventListener("click", () => stepDrawer(1));
+  document.addEventListener("keydown", (e) => {
+    if (!drawer.classList.contains("open")) return;
+    if (e.key === "Escape") { e.stopImmediatePropagation(); closeDrawer(); }
+    if (e.key === "ArrowRight") stepDrawer(1);
+    if (e.key === "ArrowLeft") stepDrawer(-1);
+  }, true);
+  document.getElementById("wall-surprise").addEventListener("click", () => {
+    const list = visibleCards();
+    if (!list.length) return;
+    const card = list[Math.floor(Math.random() * list.length)];
+    card.scrollIntoView({ block: "center", behavior: "smooth" });
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    setTimeout(() => openDrawer(card), 350);
+  });
+
+  // toolkit: each tool shows how many projects use it and opens the wall filtered to them
+  document.querySelectorAll(".tool[data-rx]").forEach((t) => {
+    const rx = new RegExp(t.dataset.rx, "i");
+    const n = projects.filter((p) => rx.test(haystack.get(slug(p.title)))).length;
+    if (!n) { t.disabled = true; return; }
+    t.querySelector(".tool-n").textContent = n;
+    t.setAttribute("aria-label", `${t.dataset.label.replace(/&amp;/g, "&")}: ${n} projects. Show them.`);
+    t.addEventListener("click", () => {
+      filterTabs.querySelector("[data-filter='all']").click();
+      searchEl.value = t.dataset.label.replace(/&amp;/g, "&");
+      searchEl.dataset.rx = t.dataset.rx;
+      applyWall();
+      openOverlay("portfolio-panel");
+      document.getElementById("portfolio-panel").scrollTop = 0;
+    });
+    t.addEventListener("mousemove", (e) => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      t.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
 })();

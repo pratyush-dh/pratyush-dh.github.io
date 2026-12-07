@@ -309,6 +309,16 @@
       source: "https://github.com/pratyush-dh/cartography",
     },
     {
+      title: "Ram Setu: Topo-Bathymetric Map & Crest Profile",
+      category: "gis",
+      reel: { cap: "Ram Setu (Adam's Bridge)", sub: "Cartography · Bathymetry", img: "assets/img/portfolio/ramsetu1.jpg", n: 18 },
+      image: "assets/img/portfolio/ramsetu1.jpg",
+      summary: "A manuscript-style chart of the Ram Setu shoal chain between India and Sri Lanka. Copernicus GLO-30 land is merged over GEBCO 2026 bathymetry on a UTM 44N grid; a Python script traces the ~30 km shoal chain, hillshades the sea floor, and extracts the crest profile along the traced path. Exports PNG, print PDF and 300 dpi JPEG.",
+      tags: ["Cartography", "Python", "rasterio", "GEBCO", "Copernicus GLO-30", "Hillshade", "Bathymetry"],
+      details: "ramsetuDetails.html",
+      source: "https://github.com/pratyush-dh/ramsetu-map",
+    },
+    {
       title: "Carbon Dataset Explorer: Coverage & Metadata",
       category: "gis",
       image: "assets/img/portfolio/carbonatlas-explore.png",

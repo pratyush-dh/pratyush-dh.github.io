@@ -77,6 +77,47 @@
   });
   setCap(canHover ? 0 : -1, false);
 
+  // hero equation: hover a term to tint the glow, click to jump to the matching capability
+  const heroEl = document.getElementById('hero');
+  const eqMap = { 'eq-gis': { cap: 2, glow: 'gis' }, 'eq-for': { cap: 1, glow: 'forestry' }, 'eq-ds': { cap: 0, glow: 'data' } };
+  const eqKey = (el) => { const t = el && el.closest && el.closest('.eq-term'); return t && Object.keys(eqMap).find((k) => t.classList.contains(k)); };
+  const eqLive = () => performance.now() > 3300 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eqGo = (k) => {
+    const m = eqMap[k]; if (!m || !eqLive()) return;
+    document.getElementById('capabilities').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => setCap(m.cap, false), 350);
+  };
+  document.addEventListener('mouseover', (e) => { const k = eqKey(e.target); if (k && eqLive()) heroEl.dataset.glow = eqMap[k].glow; });
+  document.addEventListener('mouseout', (e) => { if (eqKey(e.target)) delete heroEl.dataset.glow; });
+  document.addEventListener('click', (e) => { const k = eqKey(e.target); if (k) eqGo(k); });
+  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && eqKey(e.target)) { e.preventDefault(); eqGo(eqKey(e.target)); } });
+  document.addEventListener('focusin', (e) => { const k = eqKey(e.target); if (k && eqLive()) heroEl.dataset.glow = eqMap[k].glow; });
+  document.addEventListener('focusout', (e) => { if (eqKey(e.target)) delete heroEl.dataset.glow; });
+  window.addEventListener('load', () => {
+    if (!(window.MathJax && MathJax.startup && MathJax.startup.promise)) return;
+    MathJax.startup.promise.then(() => document.querySelectorAll('.eq-term').forEach((t) => {
+      if (t.closest('mjx-assistive-mml')) return;   // MathJax's hidden screen-reader copy
+      t.setAttribute('tabindex', '0'); t.setAttribute('role', 'link');
+      t.setAttribute('aria-label', 'See my ' + t.textContent.trim() + ' work');
+    })).then(() => {
+      // once the equation has appeared, light up each term in turn (~2s) so visitors see they react
+      const order = ['eq-gis', 'eq-for', 'eq-ds'];
+      const terms = order.map((k) => [...document.querySelectorAll('mjx-container .' + k)].find((t) => !t.closest('mjx-assistive-mml') && t.offsetParent !== null));
+      let stopped = false, timers = [];
+      const clear = () => { terms.forEach((t) => t && t.classList.remove('eq-hint')); delete heroEl.dataset.glow; };
+      const stop = () => { if (stopped) return; stopped = true; timers.forEach(clearTimeout); clear(); };
+      document.addEventListener('mouseover', (e) => { if (eqKey(e.target)) stop(); }, { once: true });
+      document.addEventListener('focusin', (e) => { if (eqKey(e.target)) stop(); }, { once: true });
+      document.addEventListener('touchstart', stop, { once: true, passive: true });
+      const step = 1150;
+      const start = Math.max(0, 4500 - performance.now());
+      order.forEach((k, n) => {
+        timers.push(setTimeout(() => { if (stopped) return; clear(); if (terms[n]) terms[n].classList.add('eq-hint'); heroEl.dataset.glow = eqMap[k].glow; }, start + n * step));
+      });
+      timers.push(setTimeout(() => { if (!stopped) clear(); }, start + order.length * step));
+    });
+  });
+
   // --- Resume / Portfolio expand-on-click overlays ---
   const overlayPanels = document.querySelectorAll('.overlay-panel');
   function openOverlay(id) {

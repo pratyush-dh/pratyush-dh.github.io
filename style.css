@@ -243,12 +243,18 @@ code{
 .hero-btn.primary:hover{ background:var(--gold-hover); border-color:var(--gold-hover); }
 
 /* hero zap: drifting glow, staggered entrance, living CTA */
+@property --orb-a{ syntax:'<color>'; inherits:true; initial-value:rgba(92,135,156,.38); }
+@property --orb-b{ syntax:'<color>'; inherits:true; initial-value:rgba(214,169,74,.28); }
+.hero{ --orb-a:rgba(92,135,156,.38); --orb-b:rgba(214,169,74,.28); transition:--orb-a 1.1s ease-in-out, --orb-b 1.1s ease-in-out; }
+.hero[data-glow="forestry"]{ --orb-a:rgba(70,160,100,.5); --orb-b:rgba(70,160,100,.3); }
+.hero[data-glow="gis"]{ --orb-a:rgba(214,169,74,.5); --orb-b:rgba(214,169,74,.34); }
+.hero[data-glow="data"]{ --orb-a:rgba(127,169,194,.5); --orb-b:rgba(127,169,194,.32); }
 .hero::before, .hero::after{
   content:""; position:absolute; z-index:0; border-radius:50%; filter:blur(70px); pointer-events:none;
   width:42vmax; height:42vmax; opacity:.55;
 }
-.hero::before{ background:radial-gradient(circle, rgba(92,135,156,.38), transparent 65%); top:-12%; left:-8%; animation:orb-a 18s ease-in-out infinite alternate; }
-.hero::after{ background:radial-gradient(circle, rgba(214,169,74,.28), transparent 65%); bottom:-18%; right:-8%; animation:orb-b 22s ease-in-out infinite alternate; }
+.hero::before{ background:radial-gradient(circle, var(--orb-a), transparent 65%); top:-12%; left:-8%; animation:orb-a 18s ease-in-out infinite alternate; }
+.hero::after{ background:radial-gradient(circle, var(--orb-b), transparent 65%); bottom:-18%; right:-8%; animation:orb-b 22s ease-in-out infinite alternate; }
 @keyframes orb-a{ to{ transform:translate(18vw,14vh) scale(1.15); } }
 @keyframes orb-b{ to{ transform:translate(-16vw,-12vh) scale(1.2); } }
 .hero-inner, .hero-cta{ position:relative; z-index:1; }
@@ -260,8 +266,8 @@ code{
 }
 .fw{ grid-area:1/1; opacity:0; white-space:nowrap; will-change:transform,opacity,filter; }
 .f1{ color:#8DBE86; animation:fz-l 3.5s cubic-bezier(.65,0,.35,1) .2s forwards; }
-.f2{ color:#7FA9C2; animation:fz-c 3.5s cubic-bezier(.65,0,.35,1) .2s forwards; }
-.f3{ color:var(--gold); animation:fz-r 3.5s cubic-bezier(.65,0,.35,1) .2s forwards; }
+.f2{ color:var(--gold); animation:fz-c 3.5s cubic-bezier(.65,0,.35,1) .2s forwards; }
+.f3{ color:#7FA9C2; animation:fz-r 3.5s cubic-bezier(.65,0,.35,1) .2s forwards; }
 .fname{ color:var(--ink); text-shadow:0 0 36px rgba(214,169,74,.45); animation:fz-name 3.5s ease .2s forwards; }
 @keyframes fz-l{
   0%{ opacity:0; transform:translateX(-34vw); filter:blur(10px); }
@@ -317,6 +323,12 @@ code{
   opacity:0;
   animation:eq-in 1.1s ease 3.3s forwards, eq-glow 7s ease-in-out 5s infinite;
 }
+.eq-term{ cursor:pointer; transition:color .7s ease-in-out, border-color .7s ease-in-out; border-bottom:1px dotted var(--bd-strong); }
+.eq-term:hover, .eq-term:focus-visible, .eq-term.eq-hint{ outline:none; }
+/* same palette as the intro: Forestry green, GIS gold, Data Science blue */
+.eq-for:hover, .eq-for:focus-visible, .eq-for.eq-hint{ color:#8DBE86; border-bottom-color:#8DBE86; }
+.eq-gis:hover, .eq-gis:focus-visible, .eq-gis.eq-hint{ color:var(--gold); border-bottom-color:var(--gold); }
+.eq-ds:hover, .eq-ds:focus-visible, .eq-ds.eq-hint{ color:#7FA9C2; border-bottom-color:#7FA9C2; }
 @keyframes eq-in{ from{ opacity:0; filter:blur(8px); transform:translateY(6px); } to{ opacity:1; filter:blur(0); transform:none; } }
 @keyframes eq-glow{ 0%,100%{ text-shadow:0 0 0 rgba(214,169,74,0); } 50%{ text-shadow:0 0 28px rgba(214,169,74,.22); } }
 .hero p.tagline, .model-note, .hero-cta{ opacity:0; animation:heroIn .8s cubic-bezier(.16,.8,.3,1) forwards; }
@@ -348,7 +360,10 @@ code{
   border-bottom:1.5px solid var(--ink-faint);
   transform:rotate(45deg);
   opacity:0.7;
+  animation:chev-bob 2.2s ease-in-out 5s infinite;
 }
+@keyframes chev-bob{ 50%{ transform:translateY(4px) rotate(45deg); opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .scroll-cue .chev{ animation:none; } }
 
 /* ---------- about + capabilities (hover / tap to explore) ---------- */
 .profile{ position:relative; padding:clamp(4.5rem,9vh,6.5rem) clamp(1.25rem,6vw,6rem) clamp(3rem,7vh,5rem); }
@@ -862,3 +877,19 @@ footer{
 .overlay-topbar .theme-toggle{ margin-left:auto; color:var(--ink); border-color:var(--line); }
 .overlay-topbar .theme-toggle:hover{ background:var(--hl); border-color:var(--bd-strong); }
 @media (max-width:700px){ .theme-toggle{ width:36px; height:36px; } }
+
+/* ---------- phones: stacked equation, tighter and better-spaced hero ---------- */
+.eq-mob{ display:none; }
+@media (max-width:700px){
+  .eq-desk{ display:none; }
+  .eq-mob{ display:block; }
+  .hero-inner h1 mjx-container{ max-width:100%; font-size:clamp(1.15rem, 6.6vw, 1.9rem) !important; }
+  .hero{ height:auto; min-height:64svh; padding:6rem 0 5.5rem; }
+  .hero-inner{ padding:0 1.25rem; }
+  .fuse{ height:9rem; }
+  .model-note{ margin-top:0.9rem; font-size:1.05rem; }
+  .hero p.tagline{ margin-top:1.1rem; font-size:1.1rem; max-width:24ch; }
+  .hero-cta{ margin-top:1.8rem; gap:0.7rem; width:100%; padding:0 1.25rem; flex-wrap:nowrap; }
+  .hero-btn{ flex:1 1 0; text-align:center; padding:0.8rem 0.6rem; font-size:0.92rem; white-space:nowrap; }
+  .scroll-cue{ bottom:1.6rem; }
+}

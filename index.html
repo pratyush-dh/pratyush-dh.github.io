@@ -2,7 +2,9 @@
 <html lang="en">
 <script>
   window.MathJax = {
+    loader: { load: ['[tex]/html'] },
     tex: {
+      packages: { '[+]': ['html'] },
       inlineMath: [['\\(', '\\)']],
       displayMath: [['\\[', '\\]']]
     }
@@ -48,7 +50,8 @@
       <span class="fw fname">Pratyush</span>
     </div>
     <h1>
-      \(\mathrm{Pratyush}\sim f(\mathrm{GIS},\mathrm{Forestry},\mathrm{Data\ Science})\)
+      <span class="eq-desk">\(\mathrm{Pratyush}\sim f(\class{eq-term eq-gis}{\mathrm{GIS}},\class{eq-term eq-for}{\mathrm{Forestry}},\class{eq-term eq-ds}{\mathrm{Data\ Science}})\)</span>
+      <span class="eq-mob">\(\mathrm{Pratyush}\sim f\left(\begin{array}{l}\class{eq-term eq-gis}{\mathrm{GIS}}\\ \class{eq-term eq-for}{\mathrm{Forestry}}\\ \class{eq-term eq-ds}{\mathrm{Data\ Science}}\end{array}\right)\)</span>
     </h1>
 
     <p class="model-note">\((R^2<1)\)</p>

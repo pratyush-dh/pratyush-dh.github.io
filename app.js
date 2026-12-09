@@ -428,11 +428,6 @@
   const slug = (t) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const reelItems = projects.filter((p) => p.reel).sort((x, y) => x.reel.n - y.reel.n);
-  document.querySelectorAll("#hero-reel .reel-track").forEach((track, row) => {
-    const tiles = reelItems.filter((_, i) => i % 2 === row).map((p) =>
-      `<a class="reel-tile" href="#project-${slug(p.title)}" data-project="${slug(p.title)}"><img src="${p.reel.img}" alt="" loading="lazy" /><span class="reel-cap"><b>${esc(p.reel.cap)}</b><i>${esc(p.reel.sub)}</i></span></a>`).join("");
-    track.innerHTML = tiles + tiles.replace(/<a class="reel-tile"/g, '<a aria-hidden="true" tabindex="-1" class="reel-tile"');  // second copy: seamless loop
-  });
   function showProject(id) {
     const card = document.getElementById("project-" + id);
     if (!card) return false;
